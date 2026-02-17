@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculator</title>
+    <!-- css link -->
+     <link rel="stylesheet" href="src/output.css">
+</head>
+<body class="flex justify-center flex justify-center items-center h-screen overflow-hidden">
+    <div class="container bg-black w-100 md:w-1/2 lg:w-1/4 rounded-4xl text-2xl font-extrabold">
+        <!-- calculator display -->
+         <!-- DISPLAY START -->
+        <div class="cal-display w-100  mt-20 px-5">
+            <div class="process-disp h-10 text-white text-right"></div>
+            <div class="result-disp h-10 text-white text-right"></div>
+        </div>
+        <!-- DISPLAY END -->
+
+        <!-- calculator buttons -->
+         <!-- BTN START -->
+         <div class="btn-container md:flex md:flex-col items-center justify-center">
+            <!-- first row buttons -->
+            <div class="row mt-5 px-3 w-100 flex justify-between">
+                <button class="btn bg-gray-500 w-19 h-19 md:w-21 md:h-21 rounded-[50%]" value="AC">AC</button>
+                <button class="btn bg-gray-500 w-19 h-19 md:w-21 md:h-21 rounded-[50%]" value="DEL">
+                    <img src="assets/icon/delete (3).png" alt="delete icon" class="place-self-center mr-1">
+                </button>
+                <button class="btn bg-gray-500 w-19 h-19 md:w-21 md:h-21 rounded-[50%]" value="%">%</button>
+                <button class="btn bg-orange-400 w-19 h-19 md:w-21 md:h-21 rounded-[50%] text-white" value="x">&times;</button>
+            </div>
+            <!-- second row buttons -->
+             <div class="row mt-4 px-3 w-100 flex justify-between">
+                <button class="btn bg-white w-19 h-19 md:w-21 md:h-21 rounded-[50%]" value="7">7</button>
+                <button class="btn bg-white w-19 h-19 md:w-21 md:h-21 rounded-[50%]" value="8">8</button>
+                <button class="btn bg-white w-19 h-19 md:w-21 md:h-21 rounded-[50%]" value="9">9</button>
+                <button class="btn bg-orange-400 w-19 h-19 md:w-21 md:h-21 rounded-[50%] text-white" value="/">&divide;</button>
+            </div>
+            <!-- third row buttons -->
+             <div class="row mt-4 px-3 w-100 flex justify-between">
+                <button class="btn bg-white w-19 h-19 md:w-21 md:h-21 rounded-[50%]" value="4">4</button>
+                <button class="btn bg-white w-19 h-19 md:w-21 md:h-21 rounded-[50%]" value="5">5</button>
+                <button class="btn bg-white w-19 h-19 md:w-21 md:h-21 rounded-[50%]" value="6">6</button>
+                <button class="btn bg-orange-400 w-19 h-19 md:w-21 md:h-21 rounded-[50%] text-white" value="-">&minus;</button>
+            </div>
+            <!-- fourth row buttons -->
+             <div class="row mt-4 px-3 w-100 flex justify-between">
+                <button class="btn bg-white w-19 h-19 md:w-21 md:h-21 rounded-[50%]" value="1">1</button>
+                <button class="btn bg-white w-19 h-19 md:w-21 md:h-21 rounded-[50%]" value="2">2</button>
+                <button class="btn bg-white w-19 h-19 md:w-21 md:h-21 rounded-[50%]" value="3">3</button>
+                <button class="btn bg-orange-400 w-19 h-19 md:w-21 md:h-21 rounded-[50%] text-white" value="+">&plus;</button>
+            </div>
+            <!-- fifth row buttons -->
+             <div class="row mt-4 mb-10 px-3 w-100 flex justify-between">
+                <button class="btn bg-white w-19 h-19 md:w-21 md:h-21 rounded-[50%]" value=".">.</button>
+                <button class="btn bg-white w-19 h-19 md:w-21 md:h-21 rounded-[50%]" value="0">0</button>
+                <button class="btn bg-white w-19 h-19 md:w-21 md:h-21 rounded-[50%]" value="00">00</button>
+                <button class="btn bg-orange-400 w-19 h-19 md:w-21 md:h-21 rounded-[50%] text-white" value="=">=</button>
+            </div>
+        </div>
+        <!-- BTN END -->
+    </div>
+
+    <!-- JAVASCRIPT -->
+     <script>
+        document.addEventListener('DOMContentLoaded', () => {
+        const btns = document.querySelectorAll('.btn');
+        const processDisp = document.querySelector('.process-disp');
+        const resultDisp = document.querySelector('.result-disp');
+        let currentVal = '';
+
+        resultDisp.style.display = 'none';
+        processDisp.style.marginTop = '7.5rem';
+
+        btns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                try {
+                  const value = btn.value;
+                  if(value === '='){
+                    if(currentVal === ''){
+                        resultDisp.style.display = 'none';
+                    } else {
+                        let expression = currentVal.replace(`\u00d7`, '*').replace(`\u00f7`, '/')
+                        let result = eval(expression);
+                        processDisp.style.marginTop = 0;
+                        processDisp.style.fontSize = '16px';
+                        resultDisp.style.display = 'block';
+                        resultDisp.innerText = result;
+                        currentVal = result;
+                    }
+                  } else if(value === 'AC'){
+                        resultDisp.innerText = '';
+                        processDisp.innerText = '';
+                        currentVal = '';
+                        resultDisp.style.display = 'none';
+                        processDisp.style.marginTop = '7.5rem';
+                  } else if(value === 'DEL'){
+                        resultDisp.innerText = '';
+                        resultDisp.style.display = 'none';
+                        currentVal = currentVal.toString().slice(0, -1);
+                        processDisp.innerText = currentVal;
+                        processDisp.style.marginTop = '7.5rem';
+                  } else {
+                        if(value === 'x'){
+                            currentVal += `\u00d7`
+                            processDisp.innerText = currentVal;
+                            resultDisp.style.display = 'none';
+                            processDisp.style.marginTop = '7.5rem';
+                            processDisp.style.fontSize = '22px';
+                        } else if(value === '/'){
+                            currentVal += `\u00f7`
+                            processDisp.innerText = currentVal;
+                            resultDisp.style.display = 'none';
+                            processDisp.style.marginTop = '7.5rem';
+                            processDisp.style.fontSize = '22px';
+                        } else {
+                            processDisp.style.marginTop = '7.5rem';
+                            processDisp.style.fontSize = '22px';
+                            currentVal += value;
+                            processDisp.innerText = currentVal;
+                            resultDisp.style.display = 'none';
+                        }
+                  }
+                } catch (error) {
+                    processDisp.innerText = 'Error'
+                }
+            
+            })
+        })
+        })
+     </script>
+</body>
+</html>
